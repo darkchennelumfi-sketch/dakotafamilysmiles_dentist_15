@@ -435,7 +435,7 @@ export function SiteHeader() {
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             <Link
               href="/"
-              className="rounded-full px-3 py-2 text-[0.8rem] text-ink/70 transition hover:bg-ink/[0.04] hover:text-ink"
+              className="whitespace-nowrap rounded-full px-3 py-2 text-[0.8rem] text-ink/70 transition hover:bg-ink/[0.04] hover:text-ink"
             >
               Home
             </Link>
@@ -455,7 +455,7 @@ export function SiteHeader() {
                   onClick={() => toggle(item.key)}
                   onMouseEnter={() => setOpenMenu(item.key)}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8rem] transition",
+                    "flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[0.8rem] transition",
                     openMenu === item.key
                       ? "bg-ink/[0.055] text-ink"
                       : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink",
@@ -476,17 +476,17 @@ export function SiteHeader() {
 
             <Link
               href="/contact"
-              className="rounded-full px-3 py-2 text-[0.8rem] text-ink/70 transition hover:bg-ink/[0.04] hover:text-ink"
+              className="whitespace-nowrap rounded-full px-3 py-2 text-[0.8rem] text-ink/70 transition hover:bg-ink/[0.04] hover:text-ink"
             >
               Contact
             </Link>
           </nav>
 
           <div className="flex items-center gap-2 md:gap-3">
-            <CommandPalette className="hidden sm:inline-flex" />
+            <CommandPalette className="hidden sm:inline-flex lg:hidden xl:inline-flex" />
             <a
               href={practice.phoneHref}
-              className="hidden items-center gap-2 text-sm font-medium text-ink transition hover:text-clay xl:flex"
+              className="hidden items-center gap-2 whitespace-nowrap text-sm font-medium text-ink transition hover:text-clay xl:flex"
             >
               <Phone className="size-3.5 text-clay" />
               {practice.phone}

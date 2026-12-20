@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
+import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function CountUp({
   value,
@@ -14,28 +15,26 @@ export function CountUp({
   duration?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(0);
+  const { ref, state } = useScrollReveal<HTMLSpanElement>({
+    rootMargin: "100000px 0px -40px 0px",
+  });
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setDisplay(value);
-      return;
-    }
+    if (state !== "shown") return;
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(eased * value));
-      if (progress < 1) frame = requestAnimationFrame(tick);
+      const next = Math.min(Math.max((now - start) / duration, 0), 1);
+      setProgress(1 - Math.pow(1 - next, 3));
+      if (next < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, reduce, value, duration]);
+  }, [state, duration]);
+
+  // The real value is shown until the counter is known to be below the fold.
+  const display = state === "static" ? value : Math.round(value * progress);
 
   return (
     <span ref={ref} className={className}>

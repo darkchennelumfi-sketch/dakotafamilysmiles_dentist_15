@@ -86,15 +86,15 @@ export function PrairieScene({ className }: { className?: string }) {
           </g>
 
           <g fill="#F7F1E6" fontFamily="var(--font-outfit), sans-serif" fontSize="9.5" letterSpacing="3.4" fontWeight="600" opacity="0.82">
-            <text x="126" y="585">BISMARCK</text>
-            <text x="318" y="585">NORTH DAKOTA</text>
+            <text x="96" y="585">BISMARCK</text>
+            <text x="212" y="585">NORTH DAKOTA</text>
           </g>
-          <line x1="126" y1="596" x2="374" y2="596" stroke="#F7F1E6" strokeOpacity="0.25" />
+          <line x1="96" y1="596" x2="340" y2="596" stroke="#F7F1E6" strokeOpacity="0.25" />
         </svg>
       </div>
 
       <div className="absolute -left-3 top-8 animate-float md:-left-10 md:top-14">
-        <div className="glass-dark flex items-center gap-2.5 rounded-full px-4 py-2.5 shadow-lg">
+        <div className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cream/15 bg-ink/90 px-4 py-2.5 shadow-lg">
           <span className="size-2 rounded-full bg-gold shadow-[0_0_0_4px_rgba(224,178,100,0.18)]" />
           <span className="text-[0.63rem] font-semibold uppercase tracking-[0.17em] text-cream">
             Accepting new patients

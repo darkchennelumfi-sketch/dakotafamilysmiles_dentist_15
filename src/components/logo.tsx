@@ -32,7 +32,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      className={cn("group inline-flex items-center gap-3", className)}
+      className={cn("group inline-flex shrink-0 items-center gap-3 whitespace-nowrap", className)}
     >
       <ToothSunMark
         className={cn(

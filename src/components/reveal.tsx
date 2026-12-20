@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
+
+import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function Reveal({
   children,
@@ -18,15 +20,21 @@ export function Reveal({
   y?: number;
   once?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const { ref, state } = useScrollReveal<HTMLDivElement>({ once });
+  const hidden = state === "hidden";
+
   return (
     <motion.div
+      ref={ref}
       id={id}
       className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-70px" }}
-      transition={{ duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={false}
+      animate={hidden ? { opacity: 0, y } : { opacity: 1, y: 0 }}
+      transition={
+        hidden
+          ? { duration: 0 }
+          : { duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] }
+      }
     >
       {children}
     </motion.div>
